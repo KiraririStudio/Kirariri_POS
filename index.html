@@ -327,20 +327,68 @@
   }
 
   function searchMonth() {
-  const date = document.getElementById("queryDate").value;
-
-  if (!date) {
+    const date = document.getElementById("queryDate").value;
+  
+    if (!date) {
       alert("請先選擇日期");
       return;
     }
   
     const month = date.slice(0, 7);
   
+    const paymentMap = {
+      cash: "現金",
+      transfer: "轉帳",
+      linepay: "Line Pay（限光冉）"
+    };
+  
+    const tbody = document.getElementById("resultBody");
+    tbody.innerHTML = "";
+  
+    fetch(`https://hairbooking-backend.onrender.com/sales/month?month=${month}`)
+      .then(res => res.json())
+      .then(result => {
+  
+        if (result.length === 0) {
+          tbody.innerHTML =
+            "<tr><td colspan='7'>沒有資料</td></tr>";
+          return;
+        }
+  
+        result.forEach(item => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${item.date}</td>
+              <td>${item.vendor}</td>
+              <td>${item.product}</td>
+              <td>${item.price}</td>
+              <td>${paymentMap[item.payment] || item.payment}</td>
+              <td>${item.note || ""}</td>
+              <td>
+                <button
+                  class="delete-btn"
+                  onclick="deleteItem(${item.id})">
+                  刪除
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+  
+      })
+      .catch(err => {
+        console.error(err);
+        alert("查詢當月資料失敗");
+      });
+  
     fetch(`https://hairbooking-backend.onrender.com/sales/month-total?month=${month}`)
       .then(res => res.json())
       .then(data => {
         document.getElementById("monthlyTotal").innerText =
           month + " 月總銷售：$" + data.total;
+      })
+      .catch(err => {
+        console.error(err);
       });
   }
 
