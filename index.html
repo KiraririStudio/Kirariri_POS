@@ -326,6 +326,24 @@
     });
   }
 
+  function searchMonth() {
+  const date = document.getElementById("queryDate").value;
+
+  if (!date) {
+      alert("請先選擇日期");
+      return;
+    }
+  
+    const month = date.slice(0, 7);
+  
+    fetch(`https://hairbooking-backend.onrender.com/sales/month-total?month=${month}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("monthlyTotal").innerText =
+          month + " 月總銷售：$" + data.total;
+      });
+  }
+
   // ✅一進視窗就顯示當月銷售
   window.onload = function(){
     search();
