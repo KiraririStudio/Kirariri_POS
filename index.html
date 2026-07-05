@@ -130,8 +130,16 @@
       padding: 5px 6px;
       font-size: 12px;
     }
-
     
+    .button-row {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .button-row button {
+      width: 50%;
+    }
+   
   </style>
 
 </head>
@@ -188,8 +196,11 @@
 
     <label>選擇日期</label>
     <input type="date" id="queryDate">
-
-    <button onclick="search()">查詢</button>
+        
+    <div class="button-row">
+      <button onclick="search()">查詢</button>
+      <button onclick="searchMonth()">查詢當月</button>
+    </div>
 
     <table>
       <thead>
