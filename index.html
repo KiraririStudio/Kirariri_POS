@@ -95,6 +95,15 @@
     appearance: none;
   }
 
+  /* 付款方式未選擇時的 placeholder 提示文字顏色 */
+  select:invalid {
+    color: #998675;
+  }
+
+  select option {
+    color: #4a3b2c;
+  }
+
   /* 修正 iOS Safari 原生 date 垂直置中與寬度問題 */
   input[type="date"] {
     display: flex;
@@ -293,7 +302,7 @@
     background-color: #fffaf5;
   }
 
-  /* ✅ 選中準備刪除時的咖啡色高亮背景 */
+  /* 選中準備刪除時的咖啡色高亮背景 */
   tr.selected-row td {
     background-color: #e6cbb0 !important;
     color: #3a2a1d;
@@ -370,6 +379,7 @@
         <div class="field">
           <label>付款方式</label>
           <select id="payment" required>
+            <option value="" disabled selected hidden>請選擇付款方式</option>
             <option value="現金">現金</option>
             <option value="轉帳">轉帳</option>
             <option value="Line Pay（限光冉）">Line Pay（限光冉）</option>
@@ -513,12 +523,17 @@
   // 新增銷售
   async function addSale(e) {
     e.preventDefault();
+    const paymentVal = document.getElementById("payment").value;
+    if (!paymentVal) {
+      return alert("請選擇付款方式");
+    }
+
     const payload = {
       date: document.getElementById("saleDate").value,
       vendor: document.getElementById("vendor").value.trim(),
       product: document.getElementById("product").value.trim(),
       price: Number(document.getElementById("price").value),
-      payment: document.getElementById("payment").value,
+      payment: paymentVal,
       note: document.getElementById("note").value.trim() || null
     };
 
@@ -530,10 +545,10 @@
 
     if (res.ok) {
       alert("✅ 新增成功");
-      document.getElementById("vendor").value = "";
-      document.getElementById("product").value = "";
-      document.getElementById("price").value = "";
-      document.getElementById("note").value = "";
+      // 重置表單欄位並將付款方式還原為「請選擇付款方式」
+      document.getElementById("saleForm").reset();
+      document.getElementById("saleDate").value = today;
+      document.getElementById("payment").value = "";
       document.getElementById("queryDate").value = payload.date;
       currentMode === "day" ? loadDaySales() : loadMonthSales();
     } else {
@@ -541,14 +556,13 @@
     }
   }
 
-  // ✅ 刪除銷售（先將該行標記為咖啡色背景，再跳出確認視窗）
+  // 刪除銷售（先將該行標記為咖啡色背景，再跳出確認視窗）
   function deleteSale(id, btnEl) {
     const row = btnEl.closest("tr");
     if (row) {
       row.classList.add("selected-row");
     }
 
-    // 使用 setTimeout 讓瀏覽器先渲染咖啡色背景，再彈出確認對話框
     setTimeout(async () => {
       const ok = confirm("確定要刪除這筆銷售紀錄嗎？");
       if (!ok) {
