@@ -95,9 +95,14 @@
     appearance: none;
   }
 
-  /* 付款方式未選擇時的 placeholder 提示文字顏色 */
+  /* 統一所有輸入框與付款方式未選擇時的淺灰色提示文字 */
+  input::placeholder {
+    color: #8e8e93;
+    opacity: 1;
+  }
+
   select:invalid {
-    color: #998675;
+    color: #8e8e93;
   }
 
   select option {
