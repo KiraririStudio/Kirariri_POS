@@ -1,402 +1,454 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <title>銷售系統</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌸 Kirariri Studio - 銷售系統</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: #f6f1eb;
+    font-family: "Noto Sans TC", Arial, sans-serif;
+    color: #4a3b2c;
+  }
 
-  <style>
-    body {
-      font-family: Arial;
-      background-color: #f5f5f5;
-      margin: 0;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-    }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
 
-    .container {
-      width: 100%;
-      max-width: 500px;
-    }
+  /* 頁首標題 */
+  .page-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
 
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
+  .page-header h1 {
+    margin: 0 0 6px 0;
+    color: #b48a63;
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
 
-    h2 {
-      text-align: center;
-    }
+  .page-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #7a6652;
+  }
 
-    label {
-      font-weight: bold;
-    }
+  /* 卡片區塊 (與預約系統一致) */
+  .card {
+    background: #ffffff;
+    padding: 26px 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+  }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      margin-top: 5px;
-      margin-bottom: 15px;
-      border: 2px solid #ddd;
-      border-radius: 8px;
-      font-size: 15px;
-      box-sizing: border-box;
-    }
+  .card h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: #b48a63;
+    border-bottom: 1.5px solid #f2e8dc;
+    padding-bottom: 10px;
+  }
 
-    input[type="date"] {
-      -webkit-appearance: none;
-      appearance: none;
-    
-      text-align: left;         /* ✅ 修正置中 */
-      padding-right: 40px;      /* ✅ 留空間給 icon */
-      min-height: 44px;
-    
-      position: relative;
-    }
-    
-    /* ✅ 強化日曆 icon（iOS專用） */
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      position: absolute;
-      right: 10px;
-      opacity: 1;
-      cursor: pointer;
-    }
+  /* 表單網格 */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: #f5a623;
-      outline: none;
-    }
+  .field {
+    margin-bottom: 4px;
+  }
 
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #f5a623;
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 5px;
-      -webkit-tap-highlight-color: transparent;  /* ✅ 關閉藍色/灰色點擊效果 */
-      transition: background-color 0.15s ease; /* ✅ 平滑動畫 */
-    }
+  .field.full-width {
+    grid-column: 1 / -1;
+  }
 
-    button:active {
-      background-color: #d48806;  /* 按下顏色（你 hover 那個） */
-    }
+  .field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a3b2c;
+  }
 
-    /* 滑鼠（電腦） */
-    button:hover {
-      background-color: #d48806;
-    }
-    
-    /* 手機點擊 */
-    button:active {
-      background-color: #c97900; /* ✅ 比 hover 深一點才有感 */
-    }
+  input, select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid #d0c4b6;
+    font-size: 15px;
+    background: #ffffff;
+    color: #4a3b2c;
+    transition: border-color 0.2s;
+  }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      table-layout: fixed;
-    }
+  input:focus, select:focus {
+    border-color: #b48a63;
+    outline: none;
+  }
 
-    th, td {
-      word-break: break-word;   /* ✅ 強制斷行 */
-      font-size: 13px;          /* ✅ 手機變小一點 */
-      padding: 6px;             /* ✅ 減少空間 */
-    }
+  /* 主按鈕 (奶茶金實心) */
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    background: #b48a63;
+    color: #ffffff;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: background 0.2s;
+  }
 
-    th {
-      background-color: #ffe5c2;
-    }
+  .btn-primary:hover {
+    background: #9c7350;
+  }
 
-    th:nth-child(1), td:nth-child(1) { width: 13%; }  /* 日期 */
-    th:nth-child(2), td:nth-child(2) { width: 12%; }  /* 廠商 */
-    th:nth-child(3), td:nth-child(3) { width: 15%; }  /* 商品 */
-    th:nth-child(4), td:nth-child(4) { width: 11%; }  /* 金額 */
-    th:nth-child(5), td:nth-child(5) { width: 15%; }  /* 付款 */
-    th:nth-child(6), td:nth-child(6) { width: 14%; }  /* 備註 */
-    th:nth-child(7), td:nth-child(7) { width: 10%; }  /* 按鈕 */
+  /* 本月總銷售橫幅 */
+  .summary-banner {
+    background: #fffaf5;
+    border: 1.5px solid #e6d5c1;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 
-    .delete-btn {
-      width: auto;
-      padding: 5px 6px;
-      font-size: 12px;
-    }
-    
-    .button-row {
-      display: flex;
-      gap: 10px;
-    }
-    
-    .button-row button {
-      width: 50%;
-    }
-   
-  </style>
+  .summary-banner span {
+    font-size: 15px;
+    font-weight: bold;
+    color: #6b4c33;
+  }
 
+  .summary-amount {
+    font-size: 20px;
+    font-weight: bold;
+    color: #b48a63;
+  }
+
+  /* 查詢列 */
+  .query-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .query-bar input[type="date"] {
+    width: auto;
+    min-width: 180px;
+    flex: 1;
+  }
+
+  /* 次要按鈕 (白底金框，與預約修改頁一致) */
+  .btn-outline {
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #b48a63;
+    border: 2px solid #b48a63;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-outline:hover, .btn-outline.active {
+    background: #b48a63;
+    color: #ffffff;
+  }
+
+  /* 表格外框 (手機可橫向滑動) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e6d5c1;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 600px;
+  }
+
+  th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #efe4d6;
+  }
+
+  th {
+    background-color: #fde5c8;
+    color: #4a3b2c;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background-color: #fffaf5;
+  }
+
+  .price-cell {
+    font-weight: bold;
+    color: #9c7350;
+  }
+
+  .btn-del {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #e74c3c;
+    color: #ffffff;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .btn-del:hover {
+    background: #c0392b;
+  }
+
+  .empty-tip {
+    text-align: center;
+    padding: 24px;
+    color: #998675;
+  }
+</style>
 </head>
-
 <body>
 
 <div class="container">
+  <div class="page-header">
+    <h1>🌸 Kirariri Studio 🌸</h1>
+    <p>銷售紀錄與營收查詢系統</p>
+  </div>
 
-  <!-- ✅ 新增 -->
+  <!-- 1. 新增銷售卡片 -->
   <div class="card">
-    <h2>新增銷售</h2>    
-    <form id="saleForm">
-      <label>選擇日期</label>
-      <input type="date" id="date" required>
+    <h2>➕ 新增銷售</h2>
+    <form id="saleForm" onsubmit="addSale(event)">
+      <div class="form-grid">
+        <div class="field">
+          <label>選擇日期</label>
+          <input type="date" id="saleDate" required>
+        </div>
 
-      <label>廠商</label>
-      <input type="text" id="vendor" required>
+        <div class="field">
+          <label>廠商</label>
+          <input type="text" id="vendor" placeholder="請輸入廠商名稱" required>
+        </div>
 
-      <label>商品名稱</label>
-      <input type="text" id="product" required>
+        <div class="field">
+          <label>商品名稱</label>
+          <input type="text" id="product" placeholder="請輸入商品名稱" required>
+        </div>
 
-      <label>價格</label>
-      <input type="number" id="price" required>
+        <div class="field">
+          <label>價格</label>
+          <input type="number" id="price" placeholder="請輸入金額" min="0" required>
+        </div>
 
-      <label>付款方式</label>
-      <select id="payment">
-        <option value="cash">現金</option>
-        <option value="transfer">轉帳</option>
-        <option value="linepay">Line Pay（限光冉）</option>
-      </select>
+        <div class="field">
+          <label>付款方式</label>
+          <select id="payment" required>
+            <option value="現金">現金</option>
+            <option value="轉帳">轉帳</option>
+            <option value="Line Pay（限光冉）">Line Pay（限光冉）</option>
+          </select>
+        </div>
 
-      <label>備註</label>
-      <textarea id="note"></textarea>
+        <div class="field">
+          <label>備註</label>
+          <input type="text" id="note" placeholder="選填備註">
+        </div>
+      </div>
 
-      <button type="submit">新增</button>
+      <button type="submit" class="btn-primary">新增銷售紀錄</button>
     </form>
   </div>
 
-  <!-- ✅ 查詢 -->
+  <!-- 2. 查詢銷售卡片 -->
   <div class="card">
-    <h2>查詢銷售</h2>
-    
-    <div id="monthlyTotal" style="
-      background:#fff4e5;
-      padding:12px;
-      border-radius:10px;
-      margin-bottom:12px;
-      font-weight:bold;
-      text-align:center;
-      font-size:16px;
-    ">
-      本月總銷售：載入中...
+    <h2>📊 查詢銷售</h2>
+
+    <div class="summary-banner">
+      <span>📅 本月總銷售額</span>
+      <div class="summary-amount" id="monthTotal">載入中...</div>
     </div>
 
-    <label>選擇日期</label>
-    <input type="date" id="queryDate">
-        
-    <div class="button-row">
-      <button onclick="search()">查詢當日</button>
-      <button onclick="searchMonth()">查詢當月</button>
+    <div class="query-bar">
+      <input type="date" id="queryDate">
+      <button type="button" id="btnDay" class="btn-outline active" onclick="loadDaySales()">查詢當日</button>
+      <button type="button" id="btnMonth" class="btn-outline" onclick="loadMonthSales()">查詢當月</button>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>日期</th>
-          <th>廠商</th>
-          <th>商品</th>
-          <th>金額</th>
-          <th>付款</th>
-          <th>備註</th>
-          <th>操作</th>
-        </tr>
-      </thead>
-      <tbody id="resultBody"></tbody>
-    </table>
-
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>廠商</th>
+            <th>商品</th>
+            <th>金額</th>
+            <th>付款</th>
+            <th>備註</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="salesBody">
+          <tr><td colspan="7" class="empty-tip">載入資料中...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-
 </div>
 
 <script>
-  const today = new Date().toLocaleDateString('sv-SE');
-  document.getElementById("date").value = today;
+  // ⚠️ 請改成你實際的 Render 後端網址（結尾不要加斜線）
+  const API_BASE = "https://hairbooking-backend.onrender.com";
+
+  // 預設日期為今天
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("saleDate").value = today;
   document.getElementById("queryDate").value = today;
-  document.getElementById("saleForm").addEventListener("submit", function(e){
-    e.preventDefault();
 
-    const data = {
-      date: document.getElementById("date").value,
-      vendor: document.getElementById("vendor").value,
-      product: document.getElementById("product").value,
-      price: document.getElementById("price").value,
-      payment: document.getElementById("payment").value,
-      note: document.getElementById("note").value
-    };
+  let currentMode = "day"; // 'day' 或 'month'
 
-    
-    fetch("https://hairbooking-backend.onrender.com/sales", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-      })
-      .then(res => res.json())
-      .then(res => {
-          document.activeElement.blur();   // ✅ 先移除 focus
-          alert("新增成功 ✅");
-        
-          document.getElementById("saleForm").reset();
-          document.getElementById("date").value = today;
-        });
-    
-    });
-
-  function search() {
-    const date = document.getElementById("queryDate").value;    
-    const paymentMap = {
-      cash: "現金",
-      transfer: "轉帳",
-      linepay: "Line Pay（限光冉）"
-    };
-  
-    fetch(`https://hairbooking-backend.onrender.com/sales?date=${date}`)
-      .then(res => res.json())
-      .then(result => {
-  
-        const tbody = document.getElementById("resultBody");
-        tbody.innerHTML = "";
-  
-        if (result.length === 0) {
-          tbody.innerHTML = `
-            <tr><td colspan="7">沒有資料</td></tr>
-          `;
-          return;
-        }
-  
-        result.forEach(item => {
-          tbody.innerHTML += `
-            <tr>
-              <td>${item.date}</td>
-              <td>${item.vendor}</td>
-              <td>${item.product}</td>
-              <td>${item.price}</td>
-              <td>${paymentMap[item.payment] || item.payment}</td>
-              <td>${item.note || ""}</td>
-              <td>
-                <button class="delete-btn" onclick="deleteItem(${item.id})">
-                  刪除
-                </button>
-              </td>
-            </tr>
-          `;
-        });
-      });
-    
-  
-  // ✅ ✅ ✅ 月總銷售（這段是你原本錯的地方）
-    if (date) {
-      const month = date.slice(0, 7);
-  
-      fetch(`https://hairbooking-backend.onrender.com/sales/month-total?month=${month}`)
-        .then(res => res.json())
-        .then(data => {
-          document.getElementById("monthlyTotal").innerText =
-            month + " 月總銷售：$" + data.total;
-        });
+  // 載入本月總銷售額
+  async function loadMonthTotal(dateStr) {
+    const month = (dateStr || today).slice(0, 7);
+    try {
+      const res = await fetch(`${API_BASE}/sales/month-total?month=${month}`);
+      const data = await res.json();
+      document.getElementById("monthTotal").textContent = `$${Number(data.total || 0).toLocaleString()}`;
+    } catch (err) {
+      document.getElementById("monthTotal").textContent = "讀取失敗";
     }
   }
 
-  function deleteItem(id) {
-    const ok = confirm("確定要刪除這筆資料嗎？");
-    if (!ok) return;
-  
-    fetch(`https://hairbooking-backend.onrender.com/sales/${id}`, {
-      method: "DELETE"
-    })
-    .then(res => res.json())
-    .then(() => {
-      document.activeElement.blur();   // ✅ 先移除 focus
-      alert("刪除成功 ✅");
-      search();
-    });
+  // 查詢當日
+  async function loadDaySales() {
+    currentMode = "day";
+    document.getElementById("btnDay").classList.add("active");
+    document.getElementById("btnMonth").classList.remove("active");
+
+    const d = document.getElementById("queryDate").value;
+    if (!d) return alert("請先選擇日期");
+
+    loadMonthTotal(d);
+    const res = await fetch(`${API_BASE}/sales?date=${d}`);
+    const list = await res.json();
+    renderSales(list);
   }
 
-  function searchMonth() {
-    const date = document.getElementById("queryDate").value;
-  
-    if (!date) {
-      alert("請先選擇日期");
+  // 查詢當月
+  async function loadMonthSales() {
+    currentMode = "month";
+    document.getElementById("btnMonth").classList.add("active");
+    document.getElementById("btnDay").classList.remove("active");
+
+    const d = document.getElementById("queryDate").value;
+    if (!d) return alert("請先選擇日期");
+
+    const month = d.slice(0, 7);
+    loadMonthTotal(d);
+    const res = await fetch(`${API_BASE}/sales/month?month=${month}`);
+    const list = await res.json();
+    renderSales(list);
+  }
+
+  // 渲染表格
+  function renderSales(list) {
+    const tbody = document.getElementById("salesBody");
+    if (!list || list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-tip">此時段尚無銷售紀錄</td></tr>`;
       return;
     }
-  
-    const month = date.slice(0, 7);
-  
-    const paymentMap = {
-      cash: "現金",
-      transfer: "轉帳",
-      linepay: "Line Pay（限光冉）"
+
+    tbody.innerHTML = list.map(item => `
+      <tr>
+        <td>${item.date}</td>
+        <td>${item.vendor}</td>
+        <td>${item.product}</td>
+        <td class="price-cell">$${Number(item.price).toLocaleString()}</td>
+        <td>${item.payment}</td>
+        <td>${item.note || ""}</td>
+        <td>
+          <button class="btn-del" onclick="deleteSale(${item.id})">刪除</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  // 新增銷售
+  async function addSale(e) {
+    e.preventDefault();
+    const payload = {
+      date: document.getElementById("saleDate").value,
+      vendor: document.getElementById("vendor").value.trim(),
+      product: document.getElementById("product").value.trim(),
+      price: Number(document.getElementById("price").value),
+      payment: document.getElementById("payment").value,
+      note: document.getElementById("note").value.trim() || null
     };
-  
-    const tbody = document.getElementById("resultBody");
-    tbody.innerHTML = "";
-  
-    fetch(`https://hairbooking-backend.onrender.com/sales/month?month=${month}`)
-      .then(res => res.json())
-      .then(result => {
-  
-        if (result.length === 0) {
-          tbody.innerHTML =
-            "<tr><td colspan='7'>沒有資料</td></tr>";
-          return;
-        }
-  
-        result.forEach(item => {
-          tbody.innerHTML += `
-            <tr>
-              <td>${item.date}</td>
-              <td>${item.vendor}</td>
-              <td>${item.product}</td>
-              <td>${item.price}</td>
-              <td>${paymentMap[item.payment] || item.payment}</td>
-              <td>${item.note || ""}</td>
-              <td>
-                <button
-                  class="delete-btn"
-                  onclick="deleteItem(${item.id})">
-                  刪除
-                </button>
-              </td>
-            </tr>
-          `;
-        });
-  
-      })
-      .catch(err => {
-        console.error(err);
-        alert("查詢當月資料失敗");
-      });
-  
-    fetch(`https://hairbooking-backend.onrender.com/sales/month-total?month=${month}`)
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById("monthlyTotal").innerText =
-          month + " 月總銷售：$" + data.total;
-      })
-      .catch(err => {
-        console.error(err);
-      });
+
+    const res = await fetch(`${API_BASE}/sales`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      alert("✅ 新增成功");
+      document.getElementById("vendor").value = "";
+      document.getElementById("product").value = "";
+      document.getElementById("price").value = "";
+      document.getElementById("note").value = "";
+      document.getElementById("queryDate").value = payload.date;
+      currentMode === "day" ? loadDaySales() : loadMonthSales();
+    } else {
+      alert("❌ 新增失敗，請稍後再試");
+    }
   }
 
-  // ✅一進視窗就顯示當月銷售
-  window.onload = function(){
-    search();
+  // 刪除銷售
+  async function deleteSale(id) {
+    if (!confirm("確定要刪除這筆銷售紀錄嗎？")) return;
+    const res = await fetch(`${API_BASE}/sales/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      currentMode === "day" ? loadDaySales() : loadMonthSales();
+    } else {
+      alert("❌ 刪除失敗");
+    }
   }
+
+  // 初始載入
+  loadDaySales();
 </script>
-
 </body>
 </html>
