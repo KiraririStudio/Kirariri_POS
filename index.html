@@ -235,7 +235,7 @@
     }
   }
 
-  /* ✅ 表格外框（免橫向滑動，全部欄位直接顯示） */
+  /* 表格外框（免橫向滑動，全部欄位直接顯示） */
   .table-wrap {
     width: 100%;
     border-radius: 12px;
@@ -258,6 +258,7 @@
     word-break: break-word;
     overflow-wrap: break-word;
     line-height: 1.35;
+    transition: background-color 0.15s;
   }
 
   th {
@@ -290,6 +291,12 @@
 
   tr:hover td {
     background-color: #fffaf5;
+  }
+
+  /* ✅ 選中準備刪除時的咖啡色高亮背景 */
+  tr.selected-row td {
+    background-color: #e6cbb0 !important;
+    color: #3a2a1d;
   }
 
   .price-cell {
@@ -480,7 +487,7 @@
     renderSales(list);
   }
 
-  // 渲染表格（操作欄位放在第一欄，付款轉中文）
+  // 渲染表格
   function renderSales(list) {
     const tbody = document.getElementById("salesBody");
     if (!list || list.length === 0) {
@@ -491,7 +498,7 @@
     tbody.innerHTML = list.map(item => `
       <tr>
         <td>
-          <button class="btn-del" onclick="deleteSale(${item.id})">刪除</button>
+          <button class="btn-del" onclick="deleteSale(${item.id}, this)">刪除</button>
         </td>
         <td>${item.date}</td>
         <td>${item.vendor}</td>
@@ -534,15 +541,29 @@
     }
   }
 
-  // 刪除銷售
-  async function deleteSale(id) {
-    if (!confirm("確定要刪除這筆銷售紀錄嗎？")) return;
-    const res = await fetch(`${API_BASE}/sales/${id}`, { method: "DELETE" });
-    if (res.ok) {
-      currentMode === "day" ? loadDaySales() : loadMonthSales();
-    } else {
-      alert("❌ 刪除失敗");
+  // ✅ 刪除銷售（先將該行標記為咖啡色背景，再跳出確認視窗）
+  function deleteSale(id, btnEl) {
+    const row = btnEl.closest("tr");
+    if (row) {
+      row.classList.add("selected-row");
     }
+
+    // 使用 setTimeout 讓瀏覽器先渲染咖啡色背景，再彈出確認對話框
+    setTimeout(async () => {
+      const ok = confirm("確定要刪除這筆銷售紀錄嗎？");
+      if (!ok) {
+        if (row) row.classList.remove("selected-row");
+        return;
+      }
+
+      const res = await fetch(`${API_BASE}/sales/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        currentMode === "day" ? loadDaySales() : loadMonthSales();
+      } else {
+        if (row) row.classList.remove("selected-row");
+        alert("❌ 刪除失敗");
+      }
+    }, 30);
   }
 
   // 初始載入
